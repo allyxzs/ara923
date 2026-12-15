@@ -1,0 +1,18 @@
+[package]
+name = "ara923"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 923 Transporte Autônomo — grade de ocupação, A*, frenagem e regras de decisão, local e simulado, sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara923"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara923"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
