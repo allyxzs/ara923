@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: |
+          rustc --version
+          cargo --version
+      - name: Testes
+        run: cargo test
+      - name: Compilar release, demo e gráfico byte a byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara923
+          ./bin/ara923 demo
+          ./bin/ara923 rota
+          ./bin/ara923 decisao --velocidade 50 --distancia 20
+          ./bin/ara923 grafico /tmp/ara923-grafico.svg
+          diff assets/grafico.svg /tmp/ara923-grafico.svg
